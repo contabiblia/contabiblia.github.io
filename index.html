@@ -49,6 +49,16 @@ details p { margin:10px 0 0; line-height:1.5; }
 .dentro figure { margin:0; text-align:center; font-family:"Segoe UI", Arial, sans-serif; font-size:14px; color:var(--marrom); }
 .dentro img { width:100%; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.14); display:block; margin-bottom:8px; }
 .tag { display:inline-block; align-self:flex-start; background:#fde7d6; color:#a9541a; font-family:"Segoe UI", Arial, sans-serif; font-size:12.5px; font-weight:700; border-radius:20px; padding:4px 10px; }
+.aberto { width:100%; max-width:960px; display:block; margin:0 auto 26px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
+.galt { text-align:center; color:var(--azul); font-size:20px; margin:18px 0 10px; } .galt span { display:block; font-size:14px; color:var(--marrom); font-weight:normal; font-family:"Segoe UI", Arial, sans-serif; }
+.galeria { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 4px 14px; -webkit-overflow-scrolling:touch; }
+.galeria figure { flex:0 0 auto; width:min(62vw,230px); margin:0; scroll-snap-align:start; text-align:center; font-family:"Segoe UI", Arial, sans-serif; font-size:13.5px; color:var(--marrom); }
+.galeria img { width:100%; border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,.16); display:block; margin-bottom:6px; cursor:zoom-in; background:#fff; }
+.arraste { text-align:center; font-family:"Segoe UI", Arial, sans-serif; font-size:13px; color:#a08a70; margin:4px 0 0; }
+#zoom { display:none; position:fixed; inset:0; background:rgba(20,12,6,.92); z-index:50; align-items:center; justify-content:center; }
+#zoom img { max-width:94vw; max-height:90vh; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+#zoom button { position:absolute; background:rgba(255,255,255,.15); color:#fff; border:0; font-size:40px; width:54px; height:54px; border-radius:50%; cursor:pointer; line-height:1; }
+#zx { top:14px; right:14px; } #zp { left:10px; top:50%; margin-top:-27px; } #zn { right:10px; top:50%; margin-top:-27px; }
 footer { text-align:center; padding:30px 16px 40px; font-size:14px; color:var(--marrom); }
 </style>
 </head>
@@ -63,25 +73,37 @@ footer { text-align:center; padding:30px 16px 40px; font-size:14px; color:var(--
   <h2>Devocionais Bom Dia com Deus 2027</h2>
   <p class="lead">Uma página por dia, os 365 dias do ano. Comece no dia em que quiser.</p>
   <div class="dev">
+    <div class="card" style="border:3px solid var(--laranja)"><img src="img/dev_adulto.jpg" alt="Capa Bom Dia com Deus 2027"><div class="info"><span class="tag">Para você</span><h3>Bom Dia com Deus 2027</h3><p>365 reflexões para começar cada manhã com a Palavra: versículo, leitura bíblica, reflexão profunda, oração e uma atitude para o dia. Com 52 pinturas abrindo cada semana.</p><div class="preco">R$ 19,90</div><a class="btn" href="https://pay.kiwify.com.br/oXCF6Np">Quero o Bom Dia com Deus</a></div></div>
     <div class="card" style="border:3px solid var(--laranja)"><img src="img/dev_familia.jpg" alt="Capa Bom Dia com Deus Pais e Filhos 2027"><div class="info"><span class="tag">Para ler com os filhos</span><h3>Bom Dia com Deus Pais e Filhos 2027</h3><p>Para pais lerem com crianças de 4 a 10 anos. Cada dia tem uma história bíblica ilustrada, uma reflexão para a família, uma oração curtinha e um gesto para viver juntos.</p><div class="preco">R$ 29,90</div><a class="btn" href="https://pay.kiwify.com.br/c3iIZJq">Quero o Pais e Filhos</a></div></div>
-    <div class="card"><img src="img/dev_adulto.jpg" alt="Capa Bom Dia com Deus 2027"><div class="info"><span class="tag">Para você</span><h3>Bom Dia com Deus 2027</h3><p>365 reflexões para começar cada manhã com a Palavra: versículo, leitura bíblica, reflexão, oração e uma atitude para o dia.</p><div class="breve">Em breve</div></div></div>
   </div>
 </section>
 
-<section>
-  <h2>Veja por dentro</h2>
-  <p class="lead">Os dois livros seguem o mesmo tema e o mesmo versículo em cada dia: a família inteira lê junto, cada um no seu nível.</p>
-  <div class="dentro">
-    <figure><img src="img/dev_pag_familia.jpg" alt="Página de exemplo do Pais e Filhos" loading="lazy">Pais e Filhos: 8 de janeiro</figure>
-    <figure><img src="img/dev_pag_adulto.jpg" alt="Página de exemplo do Bom Dia com Deus" loading="lazy">Bom Dia com Deus: 8 de janeiro</figure>
-  </div>
+<section id="por-dentro">
+  <h2>Folheie antes de comprar</h2>
+  <p class="lead">Páginas de verdade dos livros. Toque em uma página para ver grande.</p>
+  <img class="aberto" src="img/dev_aberto.jpg" alt="O devocional aberto com a ilustração da semana e a página do dia, e o Pais e Filhos no celular" loading="lazy">
+  <h3 class="galt">Bom Dia com Deus 2027 <span>para você</span></h3>
+  <div class="galeria"><figure><img src="img/amostra/ad_004.jpg" alt="Página de amostra: Abertura da semana 1" loading="lazy" data-full="img/amostra/ad_004.jpg"><figcaption>Abertura da semana 1</figcaption></figure><figure><img src="img/amostra/ad_005.jpg" alt="Página de amostra: 1º de janeiro" loading="lazy" data-full="img/amostra/ad_005.jpg"><figcaption>1º de janeiro</figcaption></figure><figure><img src="img/amostra/ad_012.jpg" alt="Página de amostra: Abertura da semana 2" loading="lazy" data-full="img/amostra/ad_012.jpg"><figcaption>Abertura da semana 2</figcaption></figure><figure><img src="img/amostra/ad_013.jpg" alt="Página de amostra: 8 de janeiro" loading="lazy" data-full="img/amostra/ad_013.jpg"><figcaption>8 de janeiro</figcaption></figure><figure><img src="img/amostra/ad_100.jpg" alt="Página de amostra: Semana da Páscoa" loading="lazy" data-full="img/amostra/ad_100.jpg"><figcaption>Semana da Páscoa</figcaption></figure><figure><img src="img/amostra/ad_103.jpg" alt="Página de amostra: Domingo de Páscoa" loading="lazy" data-full="img/amostra/ad_103.jpg"><figcaption>Domingo de Páscoa</figcaption></figure><figure><img src="img/amostra/ad_414.jpg" alt="Página de amostra: Natal" loading="lazy" data-full="img/amostra/ad_414.jpg"><figcaption>Natal</figcaption></figure><figure><img src="img/amostra/ad_420.jpg" alt="Página de amostra: 31 de dezembro" loading="lazy" data-full="img/amostra/ad_420.jpg"><figcaption>31 de dezembro</figcaption></figure></div>
+  <h3 class="galt">Pais e Filhos 2027 <span>para ler com as crianças</span></h3>
+  <div class="galeria"><figure><img src="img/amostra/fa_005.jpg" alt="Página de amostra: 1º de janeiro" loading="lazy" data-full="img/amostra/fa_005.jpg"><figcaption>1º de janeiro</figcaption></figure><figure><img src="img/amostra/fa_013.jpg" alt="Página de amostra: 8 de janeiro" loading="lazy" data-full="img/amostra/fa_013.jpg"><figcaption>8 de janeiro</figcaption></figure><figure><img src="img/amostra/fa_103.jpg" alt="Página de amostra: Domingo de Páscoa" loading="lazy" data-full="img/amostra/fa_103.jpg"><figcaption>Domingo de Páscoa</figcaption></figure><figure><img src="img/amostra/fa_414.jpg" alt="Página de amostra: Natal" loading="lazy" data-full="img/amostra/fa_414.jpg"><figcaption>Natal</figcaption></figure></div>
+  <p class="arraste">Arraste para o lado para ver mais páginas &rarr;</p>
   <div class="vem" style="margin-top:22px">
     <div><b>Um ano inteiro</b>365 dias, de 1º de janeiro a 31 de dezembro de 2027, uma página por dia.</div>
     <div><b>Fiel à Bíblia</b>Versículos da Bíblia Livre e leitura bíblica indicada em cada dia.</div>
-    <div><b>52 ilustrações</b>Uma pintura abrindo cada semana, e no Pais e Filhos uma ilustração para cada dia.</div>
-    <div><b>PDF na hora</b>Chega no seu e-mail assim que o pagamento é aprovado. Leia no celular ou imprima.</div>
+    <div><b>Datas especiais</b>Páscoa, Dia das Mães, Dia dos Pais e Natal com reflexões próprias.</div>
+    <div><b>A família junto</b>Os dois livros têm o mesmo tema e versículo em cada dia: cada um lê no seu nível.</div>
   </div>
+  <p style="text-align:center;margin-top:22px"><a class="btn" href="#devocionais">Quero começar 2027 com Deus</a></p>
 </section>
+<div id="zoom" onclick="if(event.target===this||event.target.id==='zx')this.style.display='none'"><button id="zx" aria-label="Fechar">&times;</button><button id="zp" aria-label="Anterior">&lsaquo;</button><img alt=""><button id="zn" aria-label="Próxima">&rsaquo;</button></div>
+<script>
+(function(){const z=document.getElementById('zoom'),zi=z.querySelector('img');let lista=[],k=0;
+function mostra(){zi.src=lista[k].dataset.full;zi.alt=lista[k].alt;z.style.display='flex'}
+document.addEventListener('click',e=>{const im=e.target.closest('.galeria img');if(!im)return;lista=[...im.closest('.galeria').querySelectorAll('img')];k=lista.indexOf(im);mostra()});
+document.getElementById('zp').onclick=e=>{e.stopPropagation();k=(k-1+lista.length)%lista.length;mostra()};
+document.getElementById('zn').onclick=e=>{e.stopPropagation();k=(k+1)%lista.length;mostra()};
+document.addEventListener('keydown',e=>{if(z.style.display!=='flex')return;if(e.key==='Escape')z.style.display='none';if(e.key==='ArrowLeft')document.getElementById('zp').click();if(e.key==='ArrowRight')document.getElementById('zn').click()});})();
+</script>
 
 <section id="grupos">
   <h2>Para mulheres, líderes e grupos</h2>
@@ -90,6 +112,12 @@ footer { text-align:center; padding:30px 16px 40px; font-size:14px; color:var(--
     <div class="card"><img src="img/mulheres_de_fe.jpg" alt="Capa Mulheres de Fé: 30 dias com as mulheres da Bíblia" loading="lazy"><div class="info"><span class="tag">Devocional de 30 dias</span><h3>Mulheres de Fé</h3><p>30 dias com mulheres reais da Bíblia, de Eva à mulher virtuosa de Provérbios 31. Cada dia tem a história dela, reflexão, um desafio para viver hoje, oração e linhas para escrever. Dá para usar sozinha ou em grupo de mulheres.</p><div class="preco">R$ 19,90</div><a class="btn" href="https://pay.kiwify.com.br/Ogn72Ne">Quero o Mulheres de Fé</a></div></div>
     <div class="card"><img src="img/quebra_gelos.jpg" alt="Capa 52 Quebra-gelos para Célula" loading="lazy"><div class="info"><span class="tag">Para líderes de célula</span><h3>52 Quebra-gelos para Célula 2027</h3><p>Uma dinâmica pronta para cada semana do ano, mais 8 bônus para datas especiais. Cada uma tem tempo, material, passo a passo, versículo e uma pergunta que leva o grupo à Palavra.</p><div class="preco">R$ 17,90</div><a class="btn" href="https://pay.kiwify.com.br/JNgpbXm">Quero os quebra-gelos</a></div></div>
   </div>
+
+  <h3 class="galt">Folheie o Mulheres de Fé <span>toque para ver grande</span></h3>
+  <div class="galeria"><figure><img src="img/amostra/mf_00.jpg" alt="Página de amostra: Capa" loading="lazy" data-full="img/amostra/mf_00.jpg"><figcaption>Capa</figcaption></figure><figure><img src="img/amostra/mf_02.jpg" alt="Página de amostra: Os 30 dias" loading="lazy" data-full="img/amostra/mf_02.jpg"><figcaption>Os 30 dias</figcaption></figure><figure><img src="img/amostra/mf_03.jpg" alt="Página de amostra: Dia 1: Eva" loading="lazy" data-full="img/amostra/mf_03.jpg"><figcaption>Dia 1: Eva</figcaption></figure><figure><img src="img/amostra/mf_18.jpg" alt="Página de amostra: Dia 16: Ester" loading="lazy" data-full="img/amostra/mf_18.jpg"><figcaption>Dia 16: Ester</figcaption></figure><figure><img src="img/amostra/mf_27.jpg" alt="Página de amostra: Dia 25: Maria Madalena" loading="lazy" data-full="img/amostra/mf_27.jpg"><figcaption>Dia 25: Maria Madalena</figcaption></figure></div>
+  <h3 class="galt">Folheie o 52 Quebra-gelos <span>toque para ver grande</span></h3>
+  <div class="galeria"><figure><img src="img/amostra/qg_00.jpg" alt="Página de amostra: Capa" loading="lazy" data-full="img/amostra/qg_00.jpg"><figcaption>Capa</figcaption></figure><figure><img src="img/amostra/qg_01.jpg" alt="Página de amostra: Como usar" loading="lazy" data-full="img/amostra/qg_01.jpg"><figcaption>Como usar</figcaption></figure><figure><img src="img/amostra/qg_03.jpg" alt="Página de amostra: Semana 1: A mala de 2027" loading="lazy" data-full="img/amostra/qg_03.jpg"><figcaption>Semana 1: A mala de 2027</figcaption></figure><figure><img src="img/amostra/qg_07.jpg" alt="Página de amostra: Semana 5: A primeira vez" loading="lazy" data-full="img/amostra/qg_07.jpg"><figcaption>Semana 5: A primeira vez</figcaption></figure><figure><img src="img/amostra/qg_22.jpg" alt="Página de amostra: Semana 17: O copo d'água" loading="lazy" data-full="img/amostra/qg_22.jpg"><figcaption>Semana 17: O copo d'água</figcaption></figure><figure><img src="img/amostra/qg_70.jpg" alt="Página de amostra: Bônus: Célula ao ar livre" loading="lazy" data-full="img/amostra/qg_70.jpg"><figcaption>Bônus: Célula ao ar livre</figcaption></figure></div>
+  <p class="arraste">Arraste para o lado para ver mais páginas &rarr;</p>
 </section>
 
 <div class="hero" style="padding-top:30px">
@@ -126,6 +154,9 @@ footer { text-align:center; padding:30px 16px 40px; font-size:14px; color:var(--
 <section>
   <h2>O que vem em cada livrinho</h2>
   <p class="lead">16 páginas para ler, conversar e orar com as crianças.</p>
+  <h3 class="galt">Folheie um livrinho <span>páginas de verdade, toque para ver grande</span></h3>
+  <div class="galeria"><figure><img src="img/amostra/hi_noe_00.jpg" alt="Página de amostra: Capa do Noé" loading="lazy" data-full="img/amostra/hi_noe_00.jpg"><figcaption>Capa do Noé</figcaption></figure><figure><img src="img/amostra/hi_noe_03.jpg" alt="Página de amostra: Noé: a ordem de Deus" loading="lazy" data-full="img/amostra/hi_noe_03.jpg"><figcaption>Noé: a ordem de Deus</figcaption></figure><figure><img src="img/amostra/hi_noe_09.jpg" alt="Página de amostra: Noé: Deus se lembrou" loading="lazy" data-full="img/amostra/hi_noe_09.jpg"><figcaption>Noé: Deus se lembrou</figcaption></figure><figure><img src="img/amostra/hi_davi_06.jpg" alt="Página de amostra: Davi e o gigante" loading="lazy" data-full="img/amostra/hi_davi_06.jpg"><figcaption>Davi e o gigante</figcaption></figure><figure><img src="img/amostra/hi_jonas_08.jpg" alt="Página de amostra: Jonas e o grande peixe" loading="lazy" data-full="img/amostra/hi_jonas_08.jpg"><figcaption>Jonas e o grande peixe</figcaption></figure><figure><img src="img/amostra/hi_daniel_14.jpg" alt="Página de amostra: O que a história ensina" loading="lazy" data-full="img/amostra/hi_daniel_14.jpg"><figcaption>O que a história ensina</figcaption></figure><figure><img src="img/amostra/hi_daniel_15.jpg" alt="Página de amostra: Oração e versículo" loading="lazy" data-full="img/amostra/hi_daniel_15.jpg"><figcaption>Oração e versículo</figcaption></figure></div>
+  <p class="arraste">Arraste para o lado para ver mais páginas &rarr;</p>
   <div class="vem">
     <div><b>12 páginas ilustradas</b>Uma ilustração grande e colorida em cada página, com a história contada em partes.</div>
     <div><b>Fiel à Bíblia</b>Cada página traz a referência bíblica. Nada inventado sobre a história.</div>
@@ -136,7 +167,7 @@ footer { text-align:center; padding:30px 16px 40px; font-size:14px; color:var(--
 
 <section>
   <h2>Dúvidas</h2>
-  <details><summary>Como recebo o devocional ou o livrinho?</summary><p>Assim que o pagamento é aprovado, você recebe no seu e-mail o acesso para baixar o PDF. O Pais e Filhos vem em dois arquivos: janeiro a junho e julho a dezembro. No Pix, é na hora.</p></details>
+  <details><summary>Como recebo o devocional ou o livrinho?</summary><p>Assim que o pagamento é aprovado, você recebe no seu e-mail o acesso para baixar o PDF. O Bom Dia com Deus vem em um arquivo, e o Pais e Filhos em dois: janeiro a junho e julho a dezembro. No Pix, é na hora.</p></details>
   <details><summary>Comprei depois de janeiro. Ainda vale?</summary><p>Vale, sim! Cada página tem a data, mas você pode começar no dia em que comprar e seguir dali.</p></details>
   <details><summary>Posso imprimir?</summary><p>Pode, sim! O PDF pode ser lido no celular, no tablet ou impresso em casa para a criança folhear.</p></details>
   <details><summary>As histórias seguem a Bíblia?</summary><p>Sim. Todas são contadas com cuidado a partir do texto bíblico, com a referência em cada página. Os versículos são da Bíblia Livre.</p></details>
